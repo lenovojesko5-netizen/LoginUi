@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk ke akun</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <form id="login" action="/login" method="POST">
+    <h2><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M2 22c0-5 4-8 10-8s10 3 10 8z"/></svg> <b>LOGIN</b></h2>
+    <label>Username <input name="username" autocomplete="username" required></label>
+    <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+    <label><input type="checkbox" class="lihat"> Tampilkan password</label>
+    <button><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 12h12M10 6l6 6-6 6M15 3h6v18h-6"/></svg> LOGIN</button>
+    <a href="#ganti">Ganti password</a>
+  </form>
+
+  <form id="ganti" action="/change-password" method="POST" hidden>
+    <h2>Ganti password</h2>
+    <label>Username <input name="username" autocomplete="username" required></label>
+    <label>Password lama <input type="password" name="old_password" autocomplete="current-password" required></label>
+    <label>Password baru <input type="password" name="new_password" autocomplete="new-password" required></label>
+    <label>Verifikasi password baru <input type="password" name="confirm_password" autocomplete="new-password" required></label>
+    <label><input type="checkbox" class="lihat"> Tampilkan password</label>
+    <button>Simpan password</button>
+    <a href="#login">Kembali ke halaman masuk</a>
+  </form>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

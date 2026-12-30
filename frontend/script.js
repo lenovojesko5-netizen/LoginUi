@@ -31,7 +31,7 @@ const login = document.getElementById('login'), ganti = document.getElementById(
         body: JSON.stringify(Object.fromEntries(new FormData(form)))
       });
       const hasil = await res.json();
-      info.textContent = hasil.pesan;
+      info.textContent = hasil.pesan || hasil.message || hasil.status || "HTTP " + res.status + ": " + JSON.stringify(hasil);
     } catch {
       info.textContent = 'Server tidak bisa dihubungi';
     }

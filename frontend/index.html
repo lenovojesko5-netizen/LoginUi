@@ -14,6 +14,7 @@
     <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
     <label><input type="checkbox" class="lihat"> Tampilkan password</label>
     <button><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 12h12M10 6l6 6-6 6M15 3h6v18h-6"/></svg> LOGIN</button>
+    <a href="#daftar">Buat akun baru</a>
     <a href="#ganti">Ganti password</a>
   </form>
 
@@ -25,6 +26,15 @@
     <label>Verifikasi password baru <input type="password" name="confirm_password" autocomplete="new-password" required></label>
     <label><input type="checkbox" class="lihat"> Tampilkan password</label>
     <button>Simpan password</button>
+    <a href="#login">Kembali ke halaman masuk</a>
+  </form>
+  <form id="daftar" hidden>
+    <h2>Buat akun</h2>
+    <label>Username <input name="username" autocomplete="username" required></label>
+    <label>Password <input type="password" name="password" autocomplete="new-password" required></label>
+    <label>Ulangi password <input type="password" name="confirm_password" autocomplete="new-password" required></label>
+    <label><input type="checkbox" class="lihat"> Tampilkan password</label>
+    <button>Daftar</button>
     <a href="#login">Kembali ke halaman masuk</a>
   </form>
 </main>

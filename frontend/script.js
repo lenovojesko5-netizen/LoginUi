@@ -1,8 +1,10 @@
 const login = document.getElementById('login'), ganti = document.getElementById('ganti');
+  const daftar = document.getElementById('daftar');
   function tampil() {
-    const g = location.hash === '#ganti';
-    ganti.hidden = !g;
-    login.hidden = g;
+    const halaman = location.hash.slice(1);
+    ganti.hidden = halaman !== 'ganti';
+    daftar.hidden = halaman !== 'daftar';
+    login.hidden = !ganti.hidden || !daftar.hidden;
   }
   addEventListener('hashchange', tampil);
   tampil();
@@ -16,8 +18,13 @@ const login = document.getElementById('login'), ganti = document.getElementById(
     ulang.setCustomValidity(ulang.value === baru.value ? '' : 'Password baru belum sama');
   });
 
+daftar.addEventListener('input', () => {
+  const f = daftar.elements;
+  f.confirm_password.setCustomValidity(f.confirm_password.value === f.password.value ? '' : 'Password belum sama');
+});
+
 // Kirim form ke API dan tampilkan balasannya
-[[login, 'http://localhost/api/login.php'], [ganti, 'http://localhost/api/changePassword.php']].forEach(([form, url]) => {
+[[login, 'http://localhost/api/login.php'], [ganti, 'http://localhost/api/changePassword.php'], [daftar, 'http://localhost/api/register.php']].forEach(([form, url]) => {
   const info = form.appendChild(document.createElement('p'));
   info.setAttribute('role', 'status');
   info.style.textAlign = 'center';
